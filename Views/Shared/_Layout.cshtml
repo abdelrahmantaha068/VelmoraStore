@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Velmora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+        font-family: 'Inter', sans-serif;
+        background-color: #FBFAF8;
+        color: #171717;
+        }
+
+        h1,
+        h2,
+        .serif {
+        font-family: 'Playfair Display', serif;
+        }
+
+        .nav-link:hover {
+        color: #C5A059;
+        transition: 0.3s;
+        }
+
+        .gold-btn {
+        background: #C5A059;
+        color: white;
+        transition: all 0.25s ease;
+        }
+
+        .gold-btn:hover {
+        background: #A9853D;
+        transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+    <nav class="border-b border-gray-100 bg-white/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a asp-controller="Home" asp-action="Index" class="text-2xl tracking-[0.3em] font-light uppercase">Velmora</a>
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-widest">
+                <a class="nav-link" asp-controller="Product" asp-action="Index">Shop</a>
+                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Our Story</a>
+                <a class="nav-link" href="mailto:hello@velmora.example">Contact</a>
+            </div>
+            <div class="flex items-center space-x-5 text-xs uppercase tracking-widest">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="hidden sm:inline text-gray-500">@User.Identity.Name</span>
+                    <a asp-controller="Orders" asp-action="Index" class="nav-link">Orders</a>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="nav-link">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="nav-link">Login</a>
+                    <a asp-controller="Account" asp-action="Register" class="nav-link hidden sm:inline">Sign Up</a>
+                }
+                <a asp-controller="Cart" asp-action="Index" class="relative" aria-label="Open cart">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="flex-1">@RenderBody()</main>
+
+    <footer class="bg-white border-t border-gray-100 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6">
+            <div>
+                <h2 class="text-xl tracking-widest uppercase mb-3">Velmora</h2>
+                <p class="text-gray-400 text-sm italic">Timeless accents for the modern muse.</p>
+            </div>
+            <div class="text-xs uppercase tracking-widest text-gray-500 flex gap-6">
+                <a asp-controller="Product" asp-action="Index" class="nav-link">Shop</a>
+                <a asp-controller="Cart" asp-action="Index" class="nav-link">Cart</a>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <span>Hello, @User.Identity.Name</span>
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit" class="btn btn-outline-dark">
+                            Logout
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                    <a asp-controller="Account" asp-action="Register">Sign Up</a>
+                }
+            </div>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
+

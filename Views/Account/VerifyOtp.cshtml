@@ -1,0 +1,45 @@
+﻿@using Velmora.ViewModels
+@model VerifyOtpViewModel
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Verify OTP";
+
+}
+
+<h3 class="form-title">
+
+    Verify Email
+
+</h3>
+
+<p class="text-center text-muted mb-4">
+
+    Enter the verification code sent to your email.
+
+</p>
+
+<form asp-action="VerifyOtp" method="post">
+
+    <input asp-for="Otp"
+           class="form-control text-center mb-4"
+           maxlength="6"
+           placeholder="------" />
+
+    <button class="btn-main">
+
+        Verify
+
+    </button>
+
+</form>
+
+<div class="link">
+
+    <a asp-action="ResendOtp">
+
+        Resend Code
+
+    </a>
+
+</div>
